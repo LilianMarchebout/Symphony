@@ -5,6 +5,7 @@ namespace App\Controller\Sandbox;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 #[Route('/sandbox/route', name: 'sandbox_route')]
 class RouteController extends AbstractController
@@ -131,5 +132,70 @@ class RouteController extends AbstractController
             'ext' => $ext,
         );
         return $this->render('Sandbox/Route/test1234.html.twig', $args);
+    }
+
+    #[Route(
+        '/test4/{year}',
+        name: '_test4bis',
+        requirements: [
+            'year' => '-?[1-9]\d{0,3}',
+        ],
+    )]
+    public function test4BisAction(int $year): Response
+    {
+        $args = array (
+            'title' => 'test4bis',
+            'year' => $year,
+        );
+        return $this->render('Sandbox/Route/test4bis.html.twig', $args);
+    }
+
+    #[Route(
+        '/permis/{age}',
+        name: '_permis',
+        requirements: [
+            'age' => '\d+',
+        ],
+    )]
+    public function permisAction(int $age): Response
+    {
+        if ($age < 18) {
+            throw new NotFoundHttpException('-18');
+        }
+        return new Response('<body>Route::permis : age = ' . $age . ' (&ge; 18)</body>');
+    }
+
+    #[Route(
+        '/redirect1',
+        name: '_redirect1',
+    )]
+    public function redirect1Action(): Response
+    {
+        return $this->redirectToRoute('sandbox_prefix_hello2');
+    }
+
+    #[Route(
+        '/redirect2',
+        name: '_redirect2',
+    )]
+    public function redirect2Action(): Response
+    {
+        $args = array (
+            'year' => 1815,
+            'month' => 12,
+            'filename' => 'ada',
+            'ext' => 'ppm',
+        );
+        return $this->redirectToRoute('sandbox_route_test3', $args);
+    }
+
+    #[Route(
+        '/redirect3',
+        name: '_redirect3',
+    )]
+    public function redirect3Action(): Response
+    {
+        dump('OUI');
+        return $this->redirectToRoute('sandbox_prefix_hello2');
     }
 }

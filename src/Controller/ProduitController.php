@@ -87,4 +87,21 @@ class ProduitController extends AbstractController
         return $this->redirectToRoute('produit_list');
     }
 
+    #[Route(
+        '/pays/add',
+        name: '_pays_add',
+    )]
+    public function paysAddAction() : Response {
+        $this->addFlash('info', 'échec ajout relation produit/pays');
+        return $this->redirectToRoute('produit_view', ['id' => 3]);
+    }
+
+    #[Route(
+        '/magasin/add',
+        name: '_magasin_add',
+    )]
+    public function magasinAddAction() : Response {
+        $this->addFlash('info', 'échec ajout relation produit/magasin');
+        return $this->redirectToRoute('produit_view', ['id' => 3]);
+    }
 }

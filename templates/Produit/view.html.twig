@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>listAction</title>
+    </head>
+    <body>
+        <h1>Messages flash de type "info"</h1>
+            {% set messages =  app.session.flashBag.get('info') %}
+            {% if messages|length > 0 %}
+                <ul>
+                    {% for msg in messages %}
+                        <li>{{ msg }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </h1>
+        <p>
+            {{ dump(produit) }}
+        </p>
+    </body>
+</html>

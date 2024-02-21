@@ -1,0 +1,6 @@
+<h2> Il y a {{ produits|length }} produit(s) </h2>
+<ul>
+    {%  for produit in produits %}
+        <li> {{ produit.denomination}} : {{ produit.prix }} $</li>
+    {% endfor %}
+</ul>

@@ -107,5 +107,5 @@ class TwigController extends AbstractController
             ),
         );
         return $tab;
-    }
+    } 
 }

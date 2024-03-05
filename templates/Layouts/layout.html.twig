@@ -1,0 +1,17 @@
+{# template racine (niveau 1) générique #}
+<!DOCTYPE html>
+    <html lang="fr">
+        <head>
+            <meta charset="UTF-8">
+            <title>{% block title %}{% endblock %}</title>
+            {# ici le bloc css #}
+            {% block css %}{% endblock %}
+            {# ici le bloc javascript #}
+            {% block js %}{% endblock %}
+        </head>
+        <body>
+        {# ici le bloc body #}
+        {% block body %}{% endblock %}
+        </body>
+</html>
+

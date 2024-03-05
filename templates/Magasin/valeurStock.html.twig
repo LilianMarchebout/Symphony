@@ -1,12 +1,11 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>listAction</title>
-    </head>
-    <body>
-        <p>
-            Resultat : {{ result }}
-        </p>
-    </body>
-</html>
+{% extends 'Layouts/layout_vente.html.twig' %}
+
+{% block title %}{{ parent() }} : magasins{% endblock %}
+
+{% block titre_principal %}{{ parent() }} : valeur du stock du magasin {{ id }}{% endblock %}
+
+{% block vue %}
+    <p>
+        La valeur du stock est {{ total }} euro(s).
+    </p>
+{% endblock %}

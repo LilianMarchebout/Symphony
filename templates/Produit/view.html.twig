@@ -1,22 +1,17 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>listAction</title>
-    </head>
-    <body>
-        <h1>Messages flash de type "info"</h1>
-            {% set messages =  app.session.flashBag.get('info') %}
-            {% if messages|length > 0 %}
-                <ul>
-                    {% for msg in messages %}
-                        <li>{{ msg }}</li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
-        </h1>
-        <p>
-            {{ dump(produit) }}
-        </p>
-    </body>
-</html>
+{% extends 'Layouts/layout_vente.html.twig' %}
+
+{% block title %}{{ parent() }} : produits{% endblock %}
+
+{% block titre_principal %}{{ parent() }} : détail du produit {{ produit.id }}{% endblock %}
+
+{% block vue %}
+    <ul>
+        <li>id : {{ produit.id }}</li>
+        <li>dénomination : {{ produit.denomination }}</li>
+        <li>code barre : {{ produit.code }}</li>
+        <li>actif : {{ produit.actif ? 'vrai' : 'faux' }}</li>
+    </ul>
+
+    {{ dump(produit) }}
+{% endblock %}
+

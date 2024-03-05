@@ -65,6 +65,30 @@
     <h2>Nombre de mentions</h2>
     <p>Il y a {{ tab.mentions|length }} mention{{ tab.mentions|length > 1 ? 's' : '' }}</p>
 
+    <h2>Filtre <code>format</code></h2>
+    {% set ville = 'Rochefort' %}
+    <p>{{ 'Il y a %d habitants à %s en 1990' | format(36458, ville) }}</p>
+
+    {# UEs sous condition #}
+    <h2>UEs dont le volume horaire est &ge; 30</h2>
+    <ul>
+        {% for ue in tab.ues %}
+            {% if ue.volume >= 30 %}
+                <li>{{ ue.nom }} ({{ ue.volume }} heure(s))</li>
+            {% endif %}
+        {% endfor %}
+    </ul>
+
+    <h2>Variable globale <code>app</code></h2>
+    <p>
+        <code>app.session</code> : {{ dump(app.session) }}
+        <code>app.request</code> : {{ dump(app.request) }}
+        <code>app.environment</code> : {{ dump(app.environment) }}
+        <code>app.debug</code> : {{ dump(app.debug) }}
+        <code>app.user</code> : {{ dump(app.user) }}
+    </p>
+
+
     <h2>Dump du tableau des formations</h2>
     {{ dump(tab) }}
 

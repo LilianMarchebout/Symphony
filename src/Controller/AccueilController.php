@@ -8,8 +8,18 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class AccueilController extends AbstractController
 {
-    #[Route('/', name: '')]
-    public function indexAction() : Response {
+    #[Route('/', name: 'accueil_index')]
+    public function indexAction(): Response
+    {
         return $this->render('Accueil/index.html.twig');
     }
+
+    // pour inclusion de contrôleur dans le template secondaire : action non routable
+    public function menuAction(): Response
+    {
+        $args = array(
+        );
+        return $this->render('Layouts/menu.html.twig', $args);
+    }
+
 }

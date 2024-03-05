@@ -1,25 +1,21 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>listAction</title>
-    </head>
-    <body>
-    {# gestion dese messages flash #}
-    {% set messages =  app.session.flashBag.get('info') %}
-    {% if messages|length > 0 %}
-        <ul>
-            {% for msg in messages %}
-                <li>{{ msg }}</li>
-            {% endfor %}
-        </ul>
-    {% endif %}
+{% extends 'Layouts/layout_vente.html.twig' %}
 
-    <h1>Site de vente : produits dans une fourchette de prix</h1>
+{% block title %}{{ parent() }} : magasins{% endblock %}
+
+{% block titre_principal %}{{ parent() }} : produits dans une fourchette de prix{% endblock %}
+
+{% block vue %}
+    {# normalement devrait être dans un fichier css #}
+    <style>
+        caption { border: red solid 1px; }
+        table { border: black solid 1px; }
+        th, td { border: black solid 1px; padding: 2px 10px 2px 10px;}
+        th { text-align: right; }
+    </style>
 
     <p>
         Nous sommes dans le magasin numéro&nbsp;{{ id }}.<br />
-        Voici la liste des produits sont les prix est compris entre {{ valinf }}&nbsp;euro{{ valinf <=1 ? '' : 's' }}
+        Voici la liste des produits dont les prix sont compris entre {{ valinf }}&nbsp;euro{{ valinf <=1 ? '' : 's' }}
         et
         {% if valsup == -1 %}
             pas de limite.
@@ -40,8 +36,8 @@
         </tr>
         {% for produit in produits %}
             {# Notez au passage les deux manières d'accéder à une case du tableau produit :
-                    produit['denomination']      la plus logique car produit est un tableau
-                    produit.denomination         la plus lisible (et que nous utiliserons)
+                produit['denomination']      la plus logique car produit est un tableau
+                produit.denomination         la plus lisible (et que nous utiliserons)
             #}
             {% if (produit.prixUnitaire >= valinf) and ((valsup == -1) or (produit.prixUnitaire <= valsup)) %}
                 {% set totalProduit = produit.quantite * produit.prixUnitaire %}
@@ -61,6 +57,4 @@
             <td>{{ total }}</td>
         </tr>
     </table>
-
-    </body>
-</html>
+{% endblock %}

@@ -7,5 +7,14 @@
 /public/bundles/
 /var/
 /vendor/
-.idea/
 ###< symfony/framework-bundle ###
+
+#######################################################
+# configuration personnelle
+
+# exclusion du répertoire de configuratrion de PHPStorm
+.idea
+
+# exclusion du répertoire des bases de données SQLite
+/database
+

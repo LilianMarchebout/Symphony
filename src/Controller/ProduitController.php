@@ -2,6 +2,8 @@
 
 namespace App\Controller;
 
+use App\Entity\Produit;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -26,17 +28,16 @@ class ProduitController extends AbstractController
             'page' => 0
         ],
     )]
-    public function listAction(int $page) : Response {
-        $args = array (
+    public function listAction(int $page, EntityManagerInterface $em) : Response {
+
+        $produitRepo = $em->getRepository(Produit::class);
+        $produits = $produitRepo->findAll();
+        $args = array(
             'page' => $page,
-            'produits' => array(
-                ['id' => 2, 'denomination' => 'RAM',     'code' => '97558143', "actif" => false],
-                ['id' => 5, 'denomination' => 'souris',  'code' => '35425785', "actif" => true],
-                ['id' => 6, 'denomination' => 'clavier', 'code' => '33278214', "actif" => true],
-            ),
+            'produits' => $produits,
         );
 
-        return $this->render('Produit/listAction.html.twig', $args);
+        return $this->render('Produit/list.html.twig', $args);
     }
 
     #[Route(
@@ -46,11 +47,18 @@ class ProduitController extends AbstractController
             'id' => '[1-9]\d*',
         ],
     )]
-    public function viewAction(int $id) : Response {
-        $args = array(
-            'produit' => ['id' => 5, 'denomination' => 'souris',  'code' => '35425785', "actif" => true],
-        );
+    public function viewAction(int $id, EntityManagerInterface $em) : Response {
+       $produitRepo = $em->getRepository(Produit::class);
+       $produit = $produitRepo->find($id);
 
+       if (is_null($produit)) {
+           $this->addFlash('info', 'view : produit ' . $id . 'inexistant');
+            return $this->redirectToRoute('produit_list');
+       }
+
+       $args = array (
+           'produit' => $produit,
+       );
         return $this->render('Produit/view.html.twig', $args);
     }
 

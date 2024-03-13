@@ -6,6 +6,7 @@ use App\Entity\Sandbox\Film;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -22,18 +23,25 @@ class DoctrineController extends AbstractController
     }
 
     #[Route('/list', name: '_list')]
-    public function listAction(): Response
+    public function listAction(EntityManagerInterface $em): Response
     {
+        $filmRepo = $em->getRepository(Film::class);
+        $films = $filmRepo->findAll();
         $args = array (
-
+            'films' => $films,
         );
         return $this->render('Sandbox/Doctrine/list.html.twig', $args);
     }
 
     #[Route('/view/{id}', name: '_view', requirements: ['id' => '[1-9]\d*'])]
-    public function viewAction(int $id): Response
+    public function viewAction(int $id, EntityManagerInterface $em): Response
     {
+        $filmRepo = $em->getRepository(Film::class);
+        $film = $filmRepo->find($id);
+
         $args = array (
+            'film' => $film,
+            'id' => $id,
         );
         return $this->render('Sandbox/Doctrine/view.html.twig', $args);
     }
@@ -43,9 +51,19 @@ class DoctrineController extends AbstractController
         name: '_delete',
         requirements: ['id' => '[1-9]\d*'],
     )]
-    public function deleteAction(int $id): Response
+    public function deleteAction(int $id, EntityManagerInterface $em): Response
     {
-        $this->addFlash('info', 'suppression film ' . $id . ' réussie');
+
+        $filmRepo = $em->getRepository(Film::class);
+        $film = $filmRepo->find($id);
+        if (is_null(($film))) {
+            $this->addFlash('info', 'suppression film ' . $id . ' echec');
+            throw new NotFoundHttpException('film ' . $id . ' inconnu');
+        }
+        $em->remove($film);
+        $em->flush();
+        $this->addFlash('info', 'suppression film ' . $id . ' reussie');
+
         return $this->redirectToRoute('sandbox_doctrine_list');
     }
 
@@ -65,6 +83,36 @@ class DoctrineController extends AbstractController
         dump($film);
 
         return $this->redirectToRoute('sandbox_doctrine_view', ['id' => $film->getId()]);
+    }
+
+    #[Route('/modifierendur', name: '_modifierendur')]
+    public function modifierendurAction(EntityManagerInterface $em): Response
+    {
+        $id = 2;
+        $filmRepository = $em->getRepository(Film::class);
+        $film = $filmRepository->find($id);
+        // normalement il faut tester si $film est null
+        $film
+            ->setPrix(15.98)
+            ->setQuantite($film->getQuantite() + 10);
+
+        //$em->persist($film);   // inutile, c'est automatiqe
+        $em->flush();            // ne pas oublier sinon rien ne se passe
+
+        return $this->redirectToRoute('sandbox_doctrine_view', ['id' => $film->getId()]);
+    }
+
+    #[Route('/effacerendur', name:'_effacerendur')]
+    public function effacerendurAction(EntityManagerInterface $em) : Response
+    {
+        $id = 3;
+        $filmRepo = $em->getRepository(Film::class);
+        $film = $filmRepo->find($id);
+
+        $em->remove($film);
+        $em->flush();
+
+        return $this->redirectToRoute('sandbox_doctrine_list');
     }
 
 }

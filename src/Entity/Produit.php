@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ProduitRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -30,6 +32,30 @@ class Produit
     #[ORM\Column(type: Types::TEXT)]
     private ?string $descriptif = null;
 
+    #[ORM\OneToOne(inversedBy: 'produit', cascade: ['persist', 'remove'])]
+    #[ORM\JoinColumn(
+        name: 'id_manuel',
+        referencedColumnName: 'id',    // inutile : valeur par défaut
+        unique: true,                // inutile : valeur par défaut
+        nullable: true,                  // inutile : valeur par défaut
+        options: ['default' => null],  // inutile : valeur par défaut
+    )]
+
+    private ?Manuel $manuel = null;
+
+    #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'produit')]
+    private Collection $images;
+
+    #[ORM\ManyToMany(targetEntity: Pays::class, inversedBy: 'produits')]
+    #[ORM\JoinTable(name: 'ts_produits_pays')]
+    #[ORM\JoinColumn(name: 'id_produit', referencedColumnName: 'id')]
+    #[ORM\InverseJoinColumn(name: 'id_pays', referencedColumnName: 'id')]
+    private Collection $payss;
+
+    #[ORM\OneToMany(targetEntity: ProduitMagasin::class, mappedBy: 'produit')]
+    private Collection $produitMagasins;         // double 's' pour visualiser le pluriel
+
+
 
     /**
      * Produit constructor
@@ -37,6 +63,10 @@ class Produit
     public function __construct()
     {
         $this->actif = false;
+        $this->manuel = null;
+        $this->images = new ArrayCollection();
+        $this->payss = new ArrayCollection();
+        $this->produitMagasins = new ArrayCollection();
     }
 
 
@@ -101,6 +131,102 @@ class Produit
     public function setDescriptif(string $descriptif): self
     {
         $this->descriptif = $descriptif;
+
+        return $this;
+    }
+
+    public function getManuel(): ?Manuel
+    {
+        return $this->manuel;
+    }
+
+    public function setManuel(Manuel $manuel): static
+    {
+        $this->manuel = $manuel;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Image>
+     */
+    public function getImages(): Collection
+    {
+        return $this->images;
+    }
+
+    public function addImage(Image $image): static
+    {
+        if (!$this->images->contains($image)) {
+            $this->images->add($image);
+            $image->setProduit($this);
+        }
+
+        return $this;
+    }
+
+    public function removeImage(Image $image): static
+    {
+        if ($this->images->removeElement($image)) {
+            // set the owning side to null (unless already changed)
+            if ($image->getProduit() === $this) {
+                $image->setProduit(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Pays>
+     */
+    public function getPayss(): Collection
+    {
+        return $this->payss;
+    }
+
+    public function addPays(Pays $pays): static
+    {
+        if (!$this->payss->contains($pays)) {
+            $this->payss->add($pays);
+        }
+
+        return $this;
+    }
+
+    public function removePays(Pays $pays): static
+    {
+        $this->payss->removeElement($pays);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, ProduitMagasin>
+     */
+    public function getProduitMagasins(): Collection
+    {
+        return $this->produitMagasins;
+    }
+
+    public function addProduitMagasin(ProduitMagasin $produitMagasin): static
+    {
+        if (!$this->produitMagasins->contains($produitMagasin)) {
+            $this->produitMagasins->add($produitMagasin);
+            $produitMagasin->setProduit($this);
+        }
+
+        return $this;
+    }
+
+    public function removeProduitMagasin(ProduitMagasin $produitMagasin): static
+    {
+        if ($this->produitMagasins->removeElement($produitMagasin)) {
+            // set the owning side to null (unless already changed)
+            if ($produitMagasin->getProduit() === $this) {
+                $produitMagasin->setProduit(null);
+            }
+        }
 
         return $this;
     }

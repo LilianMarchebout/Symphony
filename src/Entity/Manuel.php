@@ -21,6 +21,9 @@ class Manuel
     #[ORM\Column(type: Types::TEXT, nullable: true, options: ['default' => null])]
     private ?string $sommaire = null;
 
+    #[ORM\OneToOne(mappedBy: 'manuel', cascade: ['persist', 'remove'])]
+    private ?Produit $produit = null;
+
 
     /**
      * Manuel constructor
@@ -56,6 +59,23 @@ class Manuel
     public function setSommaire(?string $sommaire): self
     {
         $this->sommaire = $sommaire;
+
+        return $this;
+    }
+
+    public function getProduit(): ?Produit
+    {
+        return $this->produit;
+    }
+
+    public function setProduit(Produit $produit): static
+    {
+        // set the owning side of the relation if necessary
+        if ($produit->getManuel() !== $this) {
+            $produit->setManuel($this);
+        }
+
+        $this->produit = $produit;
 
         return $this;
     }

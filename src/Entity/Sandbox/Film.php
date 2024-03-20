@@ -3,6 +3,8 @@
 namespace App\Entity\Sandbox;
 
 use App\Repository\Sandbox\FilmRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Table(name: 'sb_films')]
@@ -34,6 +36,9 @@ class Film
     #[ORM\Column(nullable: true)]
     private ?int $quantite = null;
 
+    #[ORM\OneToMany(targetEntity: Critique::class, mappedBy: 'film')]
+    private Collection $critiques;
+
     /**
      * Film constructor
      */
@@ -41,6 +46,7 @@ class Film
     {
         $this->enstock = true;
         $this->quantite = null;
+        $this->critiques = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -104,6 +110,36 @@ class Film
     public function setQuantite(?int $quantite): static
     {
         $this->quantite = $quantite;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Critique>
+     */
+    public function getCritiques(): Collection
+    {
+        return $this->critiques;
+    }
+
+    public function addCritique(Critique $critique): static
+    {
+        if (!$this->critiques->contains($critique)) {
+            $this->critiques->add($critique);
+            $critique->setFilm($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCritique(Critique $critique): static
+    {
+        if ($this->critiques->removeElement($critique)) {
+            // set the owning side to null (unless already changed)
+            if ($critique->getFilm() === $this) {
+                $critique->setFilm(null);
+            }
+        }
 
         return $this;
     }

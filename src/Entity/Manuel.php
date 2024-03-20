@@ -6,7 +6,7 @@ use App\Repository\ManuelRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Table(name: 'ls_manuels')]
+#[ORM\Table(name: 'ts_manuels')]
 #[ORM\Entity(repositoryClass: ManuelRepository::class)]
 class Manuel
 {
@@ -15,22 +15,25 @@ class Manuel
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(type: Types::STRING, length: 255)]
     private ?string $url = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true, options: ['default' => null])]
     private ?string $sommaire = null;
 
+
+    /**
+     * Manuel constructor
+     */
+    public function __construct()
+    {
+        $this->sommaire = null;
+    }
+
+
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function setId(int $id): static
-    {
-        $this->id = $id;
-
-        return $this;
     }
 
     public function getUrl(): ?string
@@ -38,7 +41,7 @@ class Manuel
         return $this->url;
     }
 
-    public function setUrl(string $url): static
+    public function setUrl(string $url): self
     {
         $this->url = $url;
 
@@ -50,7 +53,7 @@ class Manuel
         return $this->sommaire;
     }
 
-    public function setSommaire(?string $sommaire): static
+    public function setSommaire(?string $sommaire): self
     {
         $this->sommaire = $sommaire;
 

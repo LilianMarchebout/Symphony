@@ -6,7 +6,7 @@ use App\Repository\ProduitRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Table(name: 'ls_produits')]
+#[ORM\Table(name: 'ts_produits')]
 #[ORM\Entity(repositoryClass: ProduitRepository::class)]
 class Produit
 {
@@ -15,39 +15,34 @@ class Produit
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(type: Types::STRING, length: 255)]
     private ?string $denomination = null;
 
-    #[ORM\Column(length: 30)]
+    #[ORM\Column(type: Types::STRING, length: 30, options: ['comment' => 'code barre'])]
     private ?string $code = null;
 
     #[ORM\Column(name: 'date_creation', type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $dateCreation = null;
 
-    #[ORM\Column(type: Types::BOOLEAN)]
+    #[ORM\Column(type: Types::BOOLEAN, options: ['default' => false])]
     private ?bool $actif = null;
 
     #[ORM\Column(type: Types::TEXT)]
     private ?string $descriptif = null;
 
-    #[ORM\Column(nullable: true,  options: ['default' => null])]
-    private ?int $id_manuel = null;
 
+    /**
+     * Produit constructor
+     */
     public function __construct()
     {
         $this->actif = false;
     }
 
+
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function setId(int $id): static
-    {
-        $this->id = $id;
-
-        return $this;
     }
 
     public function getDenomination(): ?string
@@ -55,7 +50,7 @@ class Produit
         return $this->denomination;
     }
 
-    public function setDenomination(string $denomination): static
+    public function setDenomination(string $denomination): self
     {
         $this->denomination = $denomination;
 
@@ -67,7 +62,7 @@ class Produit
         return $this->code;
     }
 
-    public function setCode(string $code): static
+    public function setCode(string $code): self
     {
         $this->code = $code;
 
@@ -79,19 +74,19 @@ class Produit
         return $this->dateCreation;
     }
 
-    public function setDateCreation(\DateTimeInterface $dateCreation): static
+    public function setDateCreation(\DateTimeInterface $dateCreation): self
     {
         $this->dateCreation = $dateCreation;
 
         return $this;
     }
 
-    public function getActif(): ?bool
+    public function isActif(): ?bool
     {
         return $this->actif;
     }
 
-    public function setActif(bool $actif): static
+    public function setActif(bool $actif): self
     {
         $this->actif = $actif;
 
@@ -103,21 +98,9 @@ class Produit
         return $this->descriptif;
     }
 
-    public function setDescriptif(string $descriptif): static
+    public function setDescriptif(string $descriptif): self
     {
         $this->descriptif = $descriptif;
-
-        return $this;
-    }
-
-    public function getIdManuel(): ?int
-    {
-        return $this->id_manuel;
-    }
-
-    public function setIdManuel(?int $id_manuel): static
-    {
-        $this->id_manuel = $id_manuel;
 
         return $this;
     }

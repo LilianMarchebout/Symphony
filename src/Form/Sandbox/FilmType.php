@@ -40,6 +40,7 @@ class FilmType extends AbstractType
             ->add('quantite',
                 IntegerType::class,
                 ['label' => 'quantite de stock',
+                    'required' => false,
                     'help' => '0 si "entock" est à"non"'])
         ;
     }

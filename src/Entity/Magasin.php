@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\MagasinRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Table(name: 'ts_magasins')]
@@ -16,10 +17,16 @@ class Magasin
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
+    #[ORM\Column(type: Types::STRING, length: 255)]
+    #[Assert\NotBlank]
+    #[Assert\Length(
+        max: 255,
+        maxMessage: 'La taille du nom est trop grande ; la limite est {{ limit }}',
+    )]
     private ?string $nom = null;
 
-    #[ORM\OneToMany(targetEntity: ProduitMagasin::class, mappedBy: 'magasin')]
+    #[ORM\OneToMany(mappedBy: 'magasin', targetEntity: ProduitMagasin::class)]
+    #[Assert\Valid]
     private Collection $produitMagasins;
 
     public function __construct()

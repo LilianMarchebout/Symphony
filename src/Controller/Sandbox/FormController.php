@@ -79,7 +79,7 @@ class FormController extends AbstractController
     public function filmValidatorAction(ValidatorInterface $validator): Response
     {
         $film = new Film();
-        $film->setTitre(str_repeat('abc', 100))
+        $film->setTitre(str_repeat('uwu', 100))
             ->setAnnee(1849)
             ->setEnstock(true)
             ->setPrix(0.99)
